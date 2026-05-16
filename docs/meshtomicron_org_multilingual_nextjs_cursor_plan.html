@@ -1,0 +1,507 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>MeshToMicron.org 多语言在线工具站规划｜Next.js + TypeScript + Tailwind CSS + Cursor 执行方案</title>
+  <style>
+    :root{
+      --bg:#f6f8fb;--card:#ffffff;--text:#18202a;--muted:#5f6b7a;--line:#dce3ec;--blue:#0b74de;--blue2:#e8f2ff;--green:#0f9f6e;--orange:#f59e0b;--red:#ef4444;--code:#0f172a;
+    }
+    *{box-sizing:border-box} body{margin:0;background:var(--bg);color:var(--text);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Noto Sans SC","PingFang SC","Microsoft YaHei",Arial,sans-serif;line-height:1.72}
+    .wrap{max-width:1180px;margin:0 auto;padding:34px 22px 80px}
+    .hero{background:linear-gradient(135deg,#082f62,#0b74de 52%,#38bdf8);color:#fff;border-radius:28px;padding:42px 42px;margin-bottom:26px;box-shadow:0 20px 50px rgba(11,116,222,.18)}
+    .hero h1{font-size:38px;line-height:1.18;margin:0 0 14px}.hero p{font-size:18px;margin:8px 0;max-width:920px;color:#eef7ff}.badge{display:inline-flex;gap:8px;align-items:center;border:1px solid rgba(255,255,255,.35);border-radius:999px;padding:6px 12px;margin-bottom:16px;background:rgba(255,255,255,.12)}
+    h2{font-size:28px;line-height:1.25;margin:34px 0 14px;border-left:6px solid var(--blue);padding-left:12px} h3{font-size:21px;margin:24px 0 10px} h4{font-size:17px;margin:18px 0 8px} p{margin:8px 0;color:var(--muted)}
+    .grid{display:grid;gap:16px}.grid-2{grid-template-columns:repeat(2,minmax(0,1fr))}.grid-3{grid-template-columns:repeat(3,minmax(0,1fr))}.grid-4{grid-template-columns:repeat(4,minmax(0,1fr))}
+    .card{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:22px;box-shadow:0 8px 26px rgba(15,23,42,.05)}
+    .card h3,.card h4{margin-top:0}.kpi{font-size:30px;font-weight:800;color:var(--blue);line-height:1}.kpi small{font-size:13px;color:var(--muted);font-weight:600}
+    table{width:100%;border-collapse:separate;border-spacing:0;background:#fff;border:1px solid var(--line);border-radius:16px;overflow:hidden;margin:14px 0 22px} th,td{padding:12px 14px;border-bottom:1px solid var(--line);vertical-align:top;text-align:left} th{background:#f0f5fb;color:#243142;font-weight:700} tr:last-child td{border-bottom:0}.tag{display:inline-block;background:var(--blue2);color:#0758a6;border:1px solid #cfe5ff;border-radius:999px;padding:3px 9px;font-size:12px;font-weight:700;margin:2px}.ok{color:var(--green);font-weight:700}.warn{color:var(--orange);font-weight:700}.bad{color:var(--red);font-weight:700}
+    pre{background:var(--code);color:#e5e7eb;padding:18px;border-radius:16px;overflow:auto;font-size:13px;line-height:1.55;border:1px solid #24324a} code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,"Liberation Mono",monospace}.toc a{display:block;color:#0b5fb3;text-decoration:none;padding:7px 0;border-bottom:1px dashed #d6e2ef}.toc a:hover{text-decoration:underline}.note{background:#fff7ed;border:1px solid #fed7aa;border-radius:16px;padding:16px;color:#7c2d12}.bluebox{background:#eff6ff;border:1px solid #bfdbfe;border-radius:16px;padding:16px;color:#1e3a8a}.greenbox{background:#ecfdf5;border:1px solid #bbf7d0;border-radius:16px;padding:16px;color:#14532d}.small{font-size:13px;color:var(--muted)}
+    .page-tree ul{margin:6px 0 10px 24px;padding:0}.page-tree li{margin:5px 0}.footer{margin-top:40px;text-align:center;color:#64748b;font-size:13px}.pillrow{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}.pill{background:#f8fafc;border:1px solid #dbe4ef;border-radius:999px;padding:6px 10px;color:#334155;font-weight:600;font-size:13px}
+    @media(max-width:860px){.grid-2,.grid-3,.grid-4{grid-template-columns:1fr}.hero{padding:28px 22px}.hero h1{font-size:28px}.wrap{padding:20px 14px 60px}table{font-size:14px}th,td{padding:10px 9px}}
+  </style>
+</head>
+<body>
+<div class="wrap">
+  <section class="hero">
+    <div class="badge">MeshToMicron.org · 多语言在线工具站 · 项目规划</div>
+    <h1>Mesh to Micron 多语言工具站信息架构与 Next.js 技术落地方案</h1>
+    <p>目标：把 meshtomicron.org 做成一个真实可用、可索引、可扩展的工业换算工具站，先覆盖 mesh ↔ micron 核心搜索需求，再扩展到 particle size、sieve size、abrasive media、powder size 等制造业长尾场景。</p>
+    <p>技术栈：TypeScript + Next.js App Router + Tailwind CSS + next-intl + JSON 标准数据 + 静态生成 + Vercel 自动部署。</p>
+  </section>
+
+  <section class="grid grid-4">
+    <div class="card"><div class="kpi">4.9K</div><p>截图显示全球月搜索量。美国 720，印度 1.3K，印尼 320，加拿大/德国各 170，意大利 140，其他约 2.1K。</p></div>
+    <div class="card"><div class="kpi">625</div><p>Semrush broad match 关键词总数。适合主工具页 + 程序化长尾页面组合。</p></div>
+    <div class="card"><div class="kpi">317</div><p>有搜索量关键词数量。可分阶段生成高质量静态页面。</p></div>
+    <div class="card"><div class="kpi">A级</div><p>项目定位：低难度、低 CPC、高平台基础价值的制造业通用工具。</p></div>
+  </section>
+
+  <section class="card toc" style="margin-top:22px">
+    <h2 style="margin-top:0">目录</h2>
+    <a href="#position">1. 项目定位</a>
+    <a href="#ia">2. 网站栏目与页面信息架构</a>
+    <a href="#i18n">3. 多语言版本规划</a>
+    <a href="#pages">4. 页面类型与 URL 结构</a>
+    <a href="#tool">5. 在线工具功能规划</a>
+    <a href="#seo">6. SEO 与结构化数据规划</a>
+    <a href="#tech">7. TypeScript + Next.js + Tailwind CSS 技术方案</a>
+    <a href="#cursor">8. Cursor 可执行命令与开发任务</a>
+    <a href="#timeline">9. 上线节奏与验收标准</a>
+  </section>
+
+  <h2 id="position">1. 项目定位</h2>
+  <div class="grid grid-2">
+    <div class="card">
+      <h3>1.1 网站一句话定位</h3>
+      <p><strong>MeshToMicron.org</strong> 是一个面向工程师、采购人员、实验室人员、粉体/筛分/过滤/表面处理用户的多语言 mesh ↔ micron 换算工具站。</p>
+      <div class="bluebox">核心不是“文章站”，而是“工具 + 标准表 + 下载资源 + 长尾答案页”。</div>
+    </div>
+    <div class="card">
+      <h3>1.2 核心竞争策略</h3>
+      <p>很多搜索结果只是 PDF 或静态表格。你的站点要用交互工具、标准数据、快速答案、可下载表格和多语言页面获得更好的用户体验。</p>
+      <div class="pillrow"><span class="pill">Calculator</span><span class="pill">Chart</span><span class="pill">PDF</span><span class="pill">CSV</span><span class="pill">Programmatic SEO</span><span class="pill">Hreflang</span></div>
+    </div>
+  </div>
+
+  <h2 id="ia">2. 网站栏目与页面信息架构</h2>
+  <div class="card page-tree">
+    <h3>2.1 顶部导航栏目</h3>
+    <table>
+      <thead><tr><th>一级栏目</th><th>目标</th><th>核心页面</th><th>优先级</th></tr></thead>
+      <tbody>
+        <tr><td>Converter</td><td>承接主搜索需求</td><td>/mesh-to-micron/、/micron-to-mesh/</td><td><span class="ok">P0</span></td></tr>
+        <tr><td>Chart</td><td>承接 chart/table/pdf 搜索需求</td><td>/mesh-to-micron-chart/、/mesh-to-micron-table/</td><td><span class="ok">P0</span></td></tr>
+        <tr><td>Mesh Sizes</td><td>程序化覆盖具体数值搜索</td><td>/100-mesh-to-micron/、/200-mesh-to-micron/ 等</td><td><span class="ok">P0</span></td></tr>
+        <tr><td>Resources</td><td>解释概念与行业应用</td><td>/mesh-size/、/particle-size/、/sieve-size/</td><td><span class="warn">P1</span></td></tr>
+        <tr><td>Standards</td><td>增强可信度</td><td>/astm-sieve-size/、/iso-sieve-size/、/tyler-mesh-size/</td><td><span class="warn">P1</span></td></tr>
+        <tr><td>Applications</td><td>连接制造业场景</td><td>/powder-mesh-to-micron/、/filter-mesh-to-micron/、/abrasive-mesh-to-micron/</td><td><span class="warn">P2</span></td></tr>
+        <tr><td>Languages</td><td>全球流量扩展</td><td>/hi-in/、/id-id/、/de-de/、/it-it/ 等</td><td><span class="warn">P1</span></td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="card page-tree">
+    <h3>2.2 首页信息架构</h3>
+    <ul>
+      <li><strong>Hero：</strong>Mesh to Micron Converter & Chart，输入框直接放在首屏。</li>
+      <li><strong>Tool Tabs：</strong>Mesh → Micron、Micron → Mesh。</li>
+      <li><strong>Quick Buttons：</strong>40、50、60、80、100、150、200、325、400 mesh。</li>
+      <li><strong>Result Card：</strong>micron、mm、inch、nearest standard sieve、相邻 mesh。</li>
+      <li><strong>Conversion Chart：</strong>标准表格，支持搜索、复制、下载 CSV/PDF。</li>
+      <li><strong>Common Conversions：</strong>自动展示高搜索量长尾入口。</li>
+      <li><strong>How It Works：</strong>说明 mesh 与 micron 不是严格公式，需要参考标准筛网 opening size。</li>
+      <li><strong>Industry Uses：</strong>powder、sieve analysis、filtration、abrasive media、surface finishing。</li>
+      <li><strong>FAQ：</strong>覆盖 People Also Ask 和长尾问题。</li>
+    </ul>
+  </div>
+
+  <h2 id="i18n">3. 多语言版本规划</h2>
+  <div class="card">
+    <h3>3.1 语言优先级</h3>
+    <p>截图显示印度、美国、印尼、加拿大、德国、意大利等国家有明确需求。建议不要一次性做太多语言，而是分 3 个阶段。</p>
+    <table>
+      <thead><tr><th>阶段</th><th>Locale</th><th>路径</th><th>原因</th><th>处理方式</th></tr></thead>
+      <tbody>
+        <tr><td>Phase 1</td><td>en</td><td>/</td><td>美国、加拿大、印度工程用户都能使用英文</td><td>默认主站，全功能上线</td></tr>
+        <tr><td>Phase 1</td><td>hi-IN</td><td>/hi-in/</td><td>印度搜索量最高，但工业用户也接受英文</td><td>先翻译 UI + 核心解释，不急着翻译全部长尾页</td></tr>
+        <tr><td>Phase 1</td><td>id-ID</td><td>/id-id/</td><td>印尼 320/月，有明确本地化价值</td><td>翻译工具页与 chart 页</td></tr>
+        <tr><td>Phase 2</td><td>de-DE</td><td>/de-de/</td><td>德国制造业用户，商业价值高于搜索量</td><td>翻译核心页面 + 标准说明</td></tr>
+        <tr><td>Phase 2</td><td>it-IT</td><td>/it-it/</td><td>意大利有一定搜索需求</td><td>翻译核心页面</td></tr>
+        <tr><td>Phase 2</td><td>fr-CA / fr-FR</td><td>/fr/</td><td>加拿大存在英语和法语需求</td><td>后续根据 GSC 数据决定</td></tr>
+        <tr><td>Phase 3</td><td>es</td><td>/es/</td><td>覆盖拉美和美国西语用户</td><td>在英文站稳定后扩展</td></tr>
+      </tbody>
+    </table>
+    <div class="note"><strong>建议：</strong>首页默认英文，不建议把美国做成 /en-us/，否则根目录权重分散。根目录 / 服务全球英文用户，其他语言使用 locale 子目录。</div>
+  </div>
+
+  <div class="card">
+    <h3>3.2 多语言 URL 规则</h3>
+    <pre><code>Default English:
+https://meshtomicron.org/
+https://meshtomicron.org/mesh-to-micron/
+https://meshtomicron.org/100-mesh-to-micron/
+
+Hindi India:
+https://meshtomicron.org/hi-in/
+https://meshtomicron.org/hi-in/mesh-to-micron/
+
+Indonesian:
+https://meshtomicron.org/id-id/
+https://meshtomicron.org/id-id/mesh-to-micron/
+
+German:
+https://meshtomicron.org/de-de/
+https://meshtomicron.org/de-de/mesh-to-micron/</code></pre>
+    <p>为了降低开发复杂度，第一版各语言页面 slug 可以保持英文，只翻译页面内容和 UI。这样便于工具页复用、维护和 hreflang 管理。</p>
+  </div>
+
+  <h2 id="pages">4. 页面类型与 URL 结构</h2>
+  <div class="grid grid-2">
+    <div class="card">
+      <h3>4.1 P0 首批必须上线页面</h3>
+      <table>
+        <thead><tr><th>URL</th><th>页面目标</th></tr></thead>
+        <tbody>
+          <tr><td>/</td><td>首页 + 主工具入口</td></tr>
+          <tr><td>/mesh-to-micron/</td><td>主词工具页</td></tr>
+          <tr><td>/micron-to-mesh/</td><td>反向换算工具页</td></tr>
+          <tr><td>/mesh-to-micron-chart/</td><td>图表、表格、PDF/CSV 下载页</td></tr>
+          <tr><td>/mesh-size-to-micron/</td><td>概念解释 + 工具入口</td></tr>
+          <tr><td>/100-mesh-to-micron/</td><td>高搜索量长尾页</td></tr>
+          <tr><td>/200-mesh-to-micron/</td><td>高搜索量长尾页</td></tr>
+          <tr><td>/50-mesh-to-micron/</td><td>高搜索量长尾页</td></tr>
+          <tr><td>/325-mesh-to-micron/</td><td>高搜索量长尾页</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="card">
+      <h3>4.2 程序化页面模板</h3>
+      <p>每个具体 mesh 页面不要做成薄页面，必须包含：</p>
+      <ul>
+        <li>直接答案：100 mesh ≈ 149 microns</li>
+        <li>结果表：mesh、micron、mm、inch</li>
+        <li>相邻尺寸：80 / 100 / 120 mesh</li>
+        <li>说明：approximate value, based on common sieve references</li>
+        <li>应用：powder、sieve、filter、abrasive、surface finishing</li>
+        <li>FAQ：3–5 个问题</li>
+        <li>内链：主工具页、chart 页、相邻 mesh 页</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="card">
+    <h3>4.3 首批长尾页面清单</h3>
+    <div class="pillrow">
+      <span class="pill">20 mesh</span><span class="pill">30 mesh</span><span class="pill">40 mesh</span><span class="pill">50 mesh</span><span class="pill">60 mesh</span><span class="pill">80 mesh</span><span class="pill">100 mesh</span><span class="pill">120 mesh</span><span class="pill">140 mesh</span><span class="pill">150 mesh</span><span class="pill">170 mesh</span><span class="pill">200 mesh</span><span class="pill">230 mesh</span><span class="pill">250 mesh</span><span class="pill">270 mesh</span><span class="pill">300 mesh</span><span class="pill">325 mesh</span><span class="pill">400 mesh</span><span class="pill">500 mesh</span>
+    </div>
+  </div>
+
+  <h2 id="tool">5. 在线工具功能规划</h2>
+  <div class="card">
+    <table>
+      <thead><tr><th>功能</th><th>说明</th><th>优先级</th></tr></thead>
+      <tbody>
+        <tr><td>Mesh → Micron</td><td>输入 mesh number，输出 micron、mm、inch、nearest standard sieve。</td><td><span class="ok">P0</span></td></tr>
+        <tr><td>Micron → Mesh</td><td>输入 micron，返回最近 mesh 值和相邻值。</td><td><span class="ok">P0</span></td></tr>
+        <tr><td>标准数据表</td><td>使用 JSON 存储 common US sieve reference 数据。</td><td><span class="ok">P0</span></td></tr>
+        <tr><td>Quick Conversion Cards</td><td>展示 40、50、60、80、100、150、200、325、400。</td><td><span class="ok">P0</span></td></tr>
+        <tr><td>Download CSV</td><td>可直接下载 mesh-to-micron.csv。</td><td><span class="warn">P1</span></td></tr>
+        <tr><td>Print / PDF</td><td>第一版可用浏览器 print 实现，后续再做正式 PDF。</td><td><span class="warn">P1</span></td></tr>
+        <tr><td>Copy Result</td><td>一键复制换算结果。</td><td><span class="warn">P1</span></td></tr>
+        <tr><td>Image Chart</td><td>为 Image Pack 和社媒分享生成图片版 chart。</td><td><span class="warn">P1</span></td></tr>
+        <tr><td>Unit Toggle</td><td>micron / mm / inch 切换展示。</td><td><span class="bad">P2</span></td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h2 id="seo">6. SEO 与结构化数据规划</h2>
+  <div class="grid grid-2">
+    <div class="card">
+      <h3>6.1 SEO 基础规则</h3>
+      <ul>
+        <li>每个页面必须有唯一 title、description、canonical。</li>
+        <li>多语言页面必须输出 hreflang。</li>
+        <li>程序化页面必须静态生成，避免前端纯 JS 内容不可索引。</li>
+        <li>表格内容必须在 HTML 中可见，不要只用 canvas 或图片。</li>
+        <li>主工具页和 chart 页互相内链。</li>
+        <li>具体 mesh 页面链接到相邻 mesh 页面。</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3>6.2 Schema 规划</h3>
+      <ul>
+        <li><strong>WebApplication：</strong>用于主换算工具。</li>
+        <li><strong>FAQPage：</strong>用于 FAQ 区块。</li>
+        <li><strong>BreadcrumbList：</strong>用于所有页面。</li>
+        <li><strong>Dataset：</strong>用于 conversion chart 数据表。</li>
+        <li><strong>SoftwareApplication：</strong>可后续测试是否适合工具页。</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="card">
+    <h3>6.3 页面标题模板</h3>
+    <pre><code>Home:
+Mesh to Micron Converter & Chart | MeshToMicron.org
+
+Tool:
+Mesh to Micron Converter - Convert Mesh Size to Microns
+
+Reverse Tool:
+Micron to Mesh Converter - Find the Nearest Mesh Size
+
+Chart:
+Mesh to Micron Conversion Chart, Table & PDF Download
+
+Programmatic Page:
+100 Mesh to Micron - Conversion, Chart & Particle Size</code></pre>
+  </div>
+
+  <h2 id="tech">7. TypeScript + Next.js + Tailwind CSS 技术方案</h2>
+  <div class="card">
+    <h3>7.1 推荐技术栈</h3>
+    <table>
+      <thead><tr><th>模块</th><th>选择</th><th>说明</th></tr></thead>
+      <tbody>
+        <tr><td>Framework</td><td>Next.js App Router</td><td>静态生成、多语言路由、SEO metadata 支持好。</td></tr>
+        <tr><td>Language</td><td>TypeScript</td><td>工具算法、数据类型、页面生成更安全。</td></tr>
+        <tr><td>Style</td><td>Tailwind CSS</td><td>快速构建响应式 UI。</td></tr>
+        <tr><td>i18n</td><td>next-intl</td><td>适合 App Router 多语言。</td></tr>
+        <tr><td>Data</td><td>JSON / TypeScript const</td><td>mesh 标准数据轻量、可维护。</td></tr>
+        <tr><td>Deploy</td><td>Vercel</td><td>GitHub 自动部署。</td></tr>
+        <tr><td>SEO</td><td>Metadata API + sitemap.ts + robots.ts</td><td>自动生成 sitemap 和 canonical。</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="card">
+    <h3>7.2 项目目录结构</h3>
+    <pre><code>meshtomicron/
+├── app/
+│   ├── [locale]/
+│   │   ├── layout.tsx
+│   │   ├── page.tsx
+│   │   ├── mesh-to-micron/page.tsx
+│   │   ├── micron-to-mesh/page.tsx
+│   │   ├── mesh-to-micron-chart/page.tsx
+│   │   ├── mesh-size-to-micron/page.tsx
+│   │   └── [slug]/page.tsx
+│   ├── layout.tsx
+│   ├── robots.ts
+│   └── sitemap.ts
+├── components/
+│   ├── converter/MeshConverter.tsx
+│   ├── converter/ResultCard.tsx
+│   ├── converter/QuickButtons.tsx
+│   ├── charts/ConversionTable.tsx
+│   ├── layout/Header.tsx
+│   ├── layout/Footer.tsx
+│   └── seo/JsonLd.tsx
+├── data/
+│   ├── mesh-sieve-data.ts
+│   ├── programmatic-pages.ts
+│   └── locales.ts
+├── i18n/
+│   ├── request.ts
+│   └── routing.ts
+├── messages/
+│   ├── en.json
+│   ├── hi-IN.json
+│   ├── id-ID.json
+│   ├── de-DE.json
+│   └── it-IT.json
+├── lib/
+│   ├── convert.ts
+│   ├── seo.ts
+│   ├── csv.ts
+│   └── routes.ts
+└── public/
+    ├── downloads/mesh-to-micron-chart.csv
+    └── images/mesh-to-micron-chart.png</code></pre>
+  </div>
+
+  <div class="card">
+    <h3>7.3 核心数据结构示例</h3>
+    <pre><code>export type MeshSieveRow = {
+  mesh: number;
+  micron: number;
+  mm: number;
+  inch: number;
+  label: string;
+};
+
+export const meshSieveData: MeshSieveRow[] = [
+  { mesh: 20, micron: 850, mm: 0.85, inch: 0.0331, label: "20 mesh" },
+  { mesh: 40, micron: 425, mm: 0.425, inch: 0.0165, label: "40 mesh" },
+  { mesh: 50, micron: 300, mm: 0.3, inch: 0.0117, label: "50 mesh" },
+  { mesh: 60, micron: 250, mm: 0.25, inch: 0.0098, label: "60 mesh" },
+  { mesh: 80, micron: 180, mm: 0.18, inch: 0.007, label: "80 mesh" },
+  { mesh: 100, micron: 149, mm: 0.149, inch: 0.0059, label: "100 mesh" },
+  { mesh: 150, micron: 100, mm: 0.1, inch: 0.0039, label: "150 mesh" },
+  { mesh: 200, micron: 74, mm: 0.074, inch: 0.0029, label: "200 mesh" },
+  { mesh: 325, micron: 44, mm: 0.044, inch: 0.0017, label: "325 mesh" },
+  { mesh: 400, micron: 37, mm: 0.037, inch: 0.0015, label: "400 mesh" }
+];</code></pre>
+    <div class="note">上线前需要确认最终采用的数据标准，例如 ASTM E11 common sieve opening values。页面必须声明：mesh-to-micron values are approximate。</div>
+  </div>
+
+  <h2 id="cursor">8. Cursor 可执行命令与开发任务</h2>
+  <div class="card">
+    <h3>8.1 初始化项目命令</h3>
+    <pre><code>npx create-next-app@latest meshtomicron \
+  --ts \
+  --tailwind \
+  --eslint \
+  --app \
+  --src-dir false \
+  --import-alias "@/*"
+
+cd meshtomicron
+npm install next-intl lucide-react clsx tailwind-merge
+npm install -D prettier prettier-plugin-tailwindcss</code></pre>
+  </div>
+
+  <div class="card">
+    <h3>8.2 创建目录命令</h3>
+    <pre><code>mkdir -p components/converter components/charts components/layout components/seo
+mkdir -p data lib messages i18n public/downloads public/images
+mkdir -p app/[locale]/mesh-to-micron
+mkdir -p app/[locale]/micron-to-mesh
+mkdir -p app/[locale]/mesh-to-micron-chart
+mkdir -p app/[locale]/mesh-size-to-micron
+mkdir -p app/[locale]/[slug]</code></pre>
+  </div>
+
+  <div class="card">
+    <h3>8.3 Cursor Prompt 01：建立数据与换算函数</h3>
+    <pre><code>你是一个高级 TypeScript + Next.js 工程师。请为 meshtomicron.org 创建 mesh ↔ micron 工具站的核心数据和换算函数。
+
+要求：
+1. 创建 data/mesh-sieve-data.ts，定义 MeshSieveRow 类型和常用 mesh 数据数组。
+2. 创建 lib/convert.ts，包含：
+   - getMeshByValue(mesh: number)
+   - convertMeshToMicron(mesh: number)
+   - findNearestMeshByMicron(micron: number)
+   - getNeighborMeshes(mesh: number)
+3. 非标准 mesh 输入时，返回 nearest mesh 和 warning。
+4. 所有函数必须有 TypeScript 类型和 JSDoc 注释。
+5. 不要使用第三方计算库。
+6. 输出完整文件代码。</code></pre>
+  </div>
+
+  <div class="card">
+    <h3>8.4 Cursor Prompt 02：开发主换算组件</h3>
+    <pre><code>请创建 components/converter/MeshConverter.tsx。
+
+功能要求：
+1. 支持两个 tab：Mesh to Micron、Micron to Mesh。
+2. 输入 mesh 时输出 micron、mm、inch、nearest standard mesh、相邻 mesh。
+3. 输入 micron 时输出 nearest mesh、micron difference、相邻 mesh。
+4. 提供 quick buttons：40、50、60、80、100、150、200、325、400。
+5. 提供 copy result 按钮。
+6. 使用 Tailwind CSS，移动端友好。
+7. 组件必须是 client component。
+8. 输出完整文件代码。</code></pre>
+  </div>
+
+  <div class="card">
+    <h3>8.5 Cursor Prompt 03：开发 Conversion Chart 页面</h3>
+    <pre><code>请创建 ConversionTable 组件和 /[locale]/mesh-to-micron-chart/page.tsx 页面。
+
+要求：
+1. 表格字段：Mesh、Micron、Millimeter、Inch、Common Use。
+2. 支持前端搜索过滤。
+3. 支持下载 CSV：/downloads/mesh-to-micron-chart.csv。
+4. 页面包含 H1、简介、表格、FAQ、免责声明。
+5. 使用 generateMetadata 输出 title、description、canonical。
+6. 页面内容必须 SSR/SSG 可索引。
+7. 输出完整文件代码。</code></pre>
+  </div>
+
+  <div class="card">
+    <h3>8.6 Cursor Prompt 04：程序化生成长尾页面</h3>
+    <pre><code>请实现 /[locale]/[slug]/page.tsx，用于生成 20-mesh-to-micron、40-mesh-to-micron、100-mesh-to-micron 等页面。
+
+要求：
+1. 在 data/programmatic-pages.ts 中定义可生成页面列表。
+2. 使用 generateStaticParams 静态生成所有 locale + slug 页面。
+3. 每个页面包含：
+   - 直接答案区
+   - conversion result card
+   - 相邻 mesh 对比表
+   - How to understand this value
+   - Common applications
+   - FAQ
+   - 内链到 /mesh-to-micron/ 和 /mesh-to-micron-chart/
+4. 每页 title 和 description 必须唯一。
+5. 输出完整文件代码。</code></pre>
+  </div>
+
+  <div class="card">
+    <h3>8.7 Cursor Prompt 05：多语言与 SEO</h3>
+    <pre><code>请为项目接入 next-intl 多语言架构。
+
+要求：
+1. 支持 locales：en、hi-IN、id-ID、de-DE、it-IT。
+2. 默认 locale 为 en。
+3. 创建 i18n/routing.ts 和 i18n/request.ts。
+4. 创建 messages/en.json、hi-IN.json、id-ID.json、de-DE.json、it-IT.json。
+5. 页面输出 hreflang alternates。
+6. app/sitemap.ts 生成所有语言页面 sitemap。
+7. app/robots.ts 允许 Google 抓取，并指向 sitemap。
+8. 输出完整文件代码。</code></pre>
+  </div>
+
+  <div class="card">
+    <h3>8.8 GitHub + Vercel 发布命令</h3>
+    <pre><code>git init
+git add .
+git commit -m "Initial MeshToMicron.org multilingual converter"
+git branch -M main
+git remote add origin https://github.com/YOUR_USERNAME/meshtomicron.git
+git push -u origin main
+
+# Vercel：导入 GitHub 仓库
+# Framework Preset: Next.js
+# Build Command: npm run build
+# Output: .next
+# Domain: meshtomicron.org</code></pre>
+  </div>
+
+  <h2 id="timeline">9. 上线节奏与验收标准</h2>
+  <div class="grid grid-3">
+    <div class="card">
+      <h3>第 1 天：MVP</h3>
+      <ul>
+        <li>Next.js 项目初始化</li>
+        <li>主工具页完成</li>
+        <li>Chart 页面完成</li>
+        <li>英文版上线</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3>第 2–3 天：SEO 完成</h3>
+      <ul>
+        <li>20–30 个长尾页</li>
+        <li>sitemap / robots</li>
+        <li>FAQ Schema</li>
+        <li>GSC 认证提交</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3>第 4–7 天：多语言</h3>
+      <ul>
+        <li>hi-IN / id-ID</li>
+        <li>de-DE / it-IT</li>
+        <li>hreflang 检查</li>
+        <li>图片 chart 与 CSV 下载</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="card">
+    <h3>9.1 上线验收清单</h3>
+    <table>
+      <thead><tr><th>检查项</th><th>通过标准</th></tr></thead>
+      <tbody>
+        <tr><td>工具功能</td><td>mesh → micron、micron → mesh、nearest mesh 正常工作。</td></tr>
+        <tr><td>HTML 可索引</td><td>主内容、表格、FAQ 不依赖客户端 JS 才能出现。</td></tr>
+        <tr><td>Core Web Vitals</td><td>移动端加载快速，首屏无大图阻塞。</td></tr>
+        <tr><td>SEO</td><td>每页 title、description、canonical、sitemap 正确。</td></tr>
+        <tr><td>多语言</td><td>hreflang 正确，语言切换不产生死链。</td></tr>
+        <tr><td>下载资源</td><td>CSV 可下载，PDF/print 版本可用。</td></tr>
+        <tr><td>GSC</td><td>提交 sitemap，检查 indexing 与 page experience。</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="greenbox">
+    <strong>最终建议：</strong>meshtomicron.org 第一版不要做复杂平台，先做“英文主站 + 标准换算工具 + chart 下载 + 20–30 个长尾页 + 2 个优先语言”。上线后根据 GSC 数据决定是否扩展更多语言和行业应用页面。
+  </div>
+
+  <div class="footer">Generated for MeshToMicron.org planning · TypeScript + Next.js + Tailwind CSS · Cursor Execution Plan</div>
+</div>
+</body>
+</html>

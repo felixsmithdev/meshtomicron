@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 520" role="img" aria-labelledby="svgTitle svgDesc">
+  <title id="svgTitle">Nominal mesh versus micron openings (illustrative)</title>
+  <desc id="svgDesc">
+    Handbook-style summary for common woven-wire meshes; verify procurement specs against supplier certificates.
+  </desc>
+  <defs>
+    <linearGradient id="bar" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#0369a1" />
+      <stop offset="100%" stop-color="#22d3ee" />
+    </linearGradient>
+  </defs>
+  <rect width="920" height="520" fill="#f8fafc" rx="12" />
+  <text x="460" y="44" text-anchor="middle" fill="#0f172a" font-family="system-ui,sans-serif" font-size="22" font-weight="700">
+    Mesh ’ micron (nominal openings)
+  </text>
+  <text x="460" y="72" text-anchor="middle" fill="#64748b" font-family="system-ui,sans-serif" font-size="13">
+    Illustrative  CSV table on MeshToMicron.org remains authoritative for spreadsheets.
+  </text>
+  <!-- Bars: width ~ micron / 25 for visual spacing -->
+  <g font-family="ui-monospace,Menlo,monospace" font-size="13">
+    <rect x="80" y="110" height="28" width="320" fill="url(#bar)" rx="6" />
+    <text x="88" y="130" fill="#fff" font-weight="600">10 mesh · ~2000 µm</text>
+
+    <rect x="80" y="158" height="28" width="160" fill="url(#bar)" rx="6" />
+    <text x="88" y="178" fill="#fff" font-weight="600">40 mesh · ~425 µm</text>
+
+    <rect x="80" y="206" height="28" width="120" fill="url(#bar)" rx="6" />
+    <text x="88" y="226" fill="#fff" font-weight="600">80 mesh · ~180 µm</text>
+
+    <rect x="80" y="254" height="28" width="100" fill="url(#bar)" rx="6" />
+    <text x="88" y="274" fill="#fff" font-weight="600">90 mesh · ~177 µm</text>
+
+    <rect x="80" y="302" height="28" width="96" fill="url(#bar)" rx="6" />
+    <text x="88" y="322" fill="#fff" font-weight="600">100 mesh · ~149 µm</text>
+
+    <rect x="80" y="350" height="28" width="48" fill="url(#bar)" rx="6" />
+    <text x="88" y="370" fill="#fff" font-weight="600">200 mesh · ~74 µm</text>
+
+    <rect x="80" y="398" height="28" width="28" fill="url(#bar)" rx="6" />
+    <text x="88" y="418" fill="#fff" font-weight="600">325 mesh · ~44 µm</text>
+  </g>
+  <text x="460" y="480" text-anchor="middle" fill="#94a3b8" font-family="system-ui,sans-serif" font-size="11">
+    ASTM / ISO nominal tolerances vary  cite calibration paperwork on regulated SKUs.
+  </text>
+</svg>

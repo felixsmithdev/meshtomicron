@@ -1,0 +1,778 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>meshtomicron.org Cursor 下一阶段任务清单</title>
+  <style>
+    :root {
+      --bg: #f5f7fb;
+      --card: #ffffff;
+      --text: #172033;
+      --muted: #64748b;
+      --border: #e2e8f0;
+      --blue: #2563eb;
+      --blue-soft: #dbeafe;
+      --green: #16a34a;
+      --orange: #f97316;
+      --red: #dc2626;
+      --dark: #0f172a;
+      --code: #e5e7eb;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans SC", "Microsoft YaHei", Arial, sans-serif;
+      line-height: 1.7;
+    }
+
+    .container {
+      max-width: 1160px;
+      margin: 0 auto;
+      padding: 42px 20px 80px;
+    }
+
+    .hero {
+      background: linear-gradient(135deg, #0f172a 0%, #1d4ed8 52%, #0284c7 100%);
+      color: #fff;
+      border-radius: 26px;
+      padding: 42px;
+      box-shadow: 0 24px 70px rgba(15, 23, 42, 0.25);
+      margin-bottom: 26px;
+    }
+
+    .hero h1 {
+      margin: 0 0 14px;
+      font-size: 34px;
+      line-height: 1.22;
+      letter-spacing: -0.03em;
+    }
+
+    .hero p {
+      margin: 0;
+      color: #dbeafe;
+      max-width: 860px;
+      font-size: 17px;
+    }
+
+    .badges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 24px;
+    }
+
+    .badge {
+      display: inline-flex;
+      padding: 7px 12px;
+      border-radius: 999px;
+      background: rgba(255,255,255,0.14);
+      color: #fff;
+      font-size: 13px;
+      border: 1px solid rgba(255,255,255,0.16);
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 28px;
+      margin: 20px 0;
+      box-shadow: 0 12px 34px rgba(15, 23, 42, 0.06);
+    }
+
+    h2 {
+      margin: 0 0 16px;
+      font-size: 24px;
+      letter-spacing: -0.02em;
+    }
+
+    h3 {
+      margin: 24px 0 10px;
+      font-size: 18px;
+    }
+
+    p { margin: 10px 0; }
+
+    .muted { color: var(--muted); }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      overflow: hidden;
+      margin: 16px 0 4px;
+    }
+
+    th, td {
+      padding: 13px 14px;
+      border-bottom: 1px solid var(--border);
+      text-align: left;
+      vertical-align: top;
+    }
+
+    th {
+      background: #f8fafc;
+      font-weight: 700;
+      color: #0f172a;
+    }
+
+    tr:last-child td { border-bottom: none; }
+
+    code {
+      background: #eef2ff;
+      color: #3730a3;
+      padding: 2px 6px;
+      border-radius: 6px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace;
+      font-size: 0.92em;
+    }
+
+    pre {
+      background: var(--dark);
+      color: var(--code);
+      border-radius: 16px;
+      padding: 18px;
+      overflow-x: auto;
+      line-height: 1.58;
+      font-size: 14px;
+      margin: 15px 0;
+    }
+
+    pre code {
+      background: transparent;
+      color: inherit;
+      padding: 0;
+      border-radius: 0;
+    }
+
+    .note {
+      border-left: 4px solid var(--blue);
+      background: var(--blue-soft);
+      padding: 14px 16px;
+      border-radius: 12px;
+      margin: 16px 0;
+    }
+
+    .warn {
+      border-left-color: var(--orange);
+      background: #fff7ed;
+    }
+
+    .success {
+      border-left-color: var(--green);
+      background: #f0fdf4;
+    }
+
+    .danger {
+      border-left-color: var(--red);
+      background: #fef2f2;
+    }
+
+    .priority {
+      font-weight: 800;
+      white-space: nowrap;
+    }
+
+    .p0 { color: var(--red); }
+    .p1 { color: var(--orange); }
+    .p2 { color: var(--blue); }
+    .p3 { color: var(--green); }
+
+    .checklist {
+      list-style: none;
+      padding-left: 0;
+      margin: 14px 0;
+    }
+
+    .checklist li {
+      position: relative;
+      padding-left: 30px;
+      margin: 10px 0;
+    }
+
+    .checklist li::before {
+      content: "□";
+      position: absolute;
+      left: 0;
+      top: 0;
+      color: var(--blue);
+      font-weight: 900;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 18px;
+    }
+
+    .small {
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    @media (max-width: 780px) {
+      .hero { padding: 30px 22px; }
+      .hero h1 { font-size: 27px; }
+      .grid { grid-template-columns: 1fr; }
+      th, td { font-size: 14px; padding: 11px; }
+    }
+  </style>
+</head>
+
+<body>
+  <main class="container">
+    <section class="hero">
+      <h1>meshtomicron.org Cursor 下一阶段任务清单</h1>
+      <p>
+        当前项目已经完成 V1.0 上线前稳定版：核心工具、chart、CSV、标准说明页、多语言路由、FAQ/Breadcrumb JSON-LD、sitemap/robots、程序化长尾页均已完成并通过 build/lint。
+        下一阶段重点是：正式上线验证、hi-IN 核心页本地化、第二批长尾扩展、图片/PDF chart、以及 Particle Size 工具矩阵扩展。
+      </p>
+      <div class="badges">
+        <span class="badge">项目：meshtomicron.org</span>
+        <span class="badge">阶段：V1.0 → V1.5</span>
+        <span class="badge">技术栈：Next.js 16 / TypeScript / Tailwind / next-intl</span>
+        <span class="badge">执行对象：Cursor Agent</span>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>01. 当前状态确认</h2>
+      <table>
+        <thead>
+          <tr>
+            <th>模块</th>
+            <th>状态</th>
+            <th>下一步动作</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>英文核心工具页</td>
+            <td>已完成，可上线。</td>
+            <td>上线后检查 canonical、hydration、速度、GSC 收录。</td>
+          </tr>
+          <tr>
+            <td>/sieve-standards</td>
+            <td>已新增，并加入 sitemap、Header、Footer。</td>
+            <td>上线后观察是否被 Google 正常发现。</td>
+          </tr>
+          <tr>
+            <td>FAQ / Breadcrumb JSON-LD</td>
+            <td>已完成。</td>
+            <td>用 Rich Results Test 抽查核心页面。</td>
+          </tr>
+          <tr>
+            <td>多语言路由</td>
+            <td>已完成：en 无前缀，hi-in / id-id / de-de / it-it 有前缀。</td>
+            <td>优先本地化 hi-IN，不要先翻译全部语言。</td>
+          </tr>
+          <tr>
+            <td>messages/hi-in.json</td>
+            <td>目前与 en.json 同步为英文占位。</td>
+            <td>下一阶段 P1：英文术语 + 印地语解释。</td>
+          </tr>
+          <tr>
+            <td>程序化长尾页</td>
+            <td>已有 19 个。</td>
+            <td>第二批扩展到 40–60 个，但必须避免薄内容。</td>
+          </tr>
+          <tr>
+            <td>Chart 下载</td>
+            <td>已有 CSV。</td>
+            <td>后续新增 PNG/PDF/printable chart。</td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section class="card">
+      <h2>02. 下一阶段执行顺序</h2>
+      <div class="note">
+        <strong>推荐顺序：</strong>
+        先上线和验证，再做 hi-IN 核心页翻译，再扩展第二批长尾，再做 PNG/PDF chart，最后扩展 Particle Size 工具集。
+      </div>
+      <table>
+        <thead>
+          <tr>
+            <th>阶段</th>
+            <th>任务</th>
+            <th>目标</th>
+            <th>优先级</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Phase 1</td>
+            <td>上线与基础验证</td>
+            <td>确保正式域名、canonical、hreflang、sitemap、robots、GSC 正确。</td>
+            <td class="priority p0">P0</td>
+          </tr>
+          <tr>
+            <td>Phase 2</td>
+            <td>hi-IN 核心页本地化</td>
+            <td>优先吃印度搜索量，避免多语言页面英文重复。</td>
+            <td class="priority p1">P1</td>
+          </tr>
+          <tr>
+            <td>Phase 3</td>
+            <td>第二批长尾页面扩展</td>
+            <td>从 19 个程序化页扩展到 40–60 个。</td>
+            <td class="priority p1">P1</td>
+          </tr>
+          <tr>
+            <td>Phase 4</td>
+            <td>PNG / PDF / Printable Chart</td>
+            <td>抢 chart、PDF、Image Pack、printable table 搜索需求。</td>
+            <td class="priority p2">P2</td>
+          </tr>
+          <tr>
+            <td>Phase 5</td>
+            <td>Particle Size 工具矩阵</td>
+            <td>把单工具站升级为 particle size reference 工具平台。</td>
+            <td class="priority p2">P2</td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section class="card">
+      <h2>03. Cursor Prompt：Phase 1 上线后基础验证脚本与检查页</h2>
+      <p>这个任务适合在 Vercel 部署后执行。目标是增加一个本地 SEO 检查脚本，方便后续每次上线前自检。</p>
+      <pre><code>你现在继续开发 meshtomicron.org。当前项目已经完成 V1.0，上线后需要增加一个轻量级 SEO 自检脚本。
+
+请完成以下任务：
+
+1. 新增 scripts/seo-check.mjs
+   - 使用 Node.js 原生 fetch；
+   - 默认检查 https://meshtomicron.org；
+   - 允许通过环境变量 SITE_URL 覆盖，例如 SITE_URL=http://localhost:3000；
+   - 检查以下 URL：
+     /
+     /mesh-to-micron
+     /micron-to-mesh
+     /mesh-to-micron-chart
+     /mesh-size-to-micron
+     /sieve-standards
+     /100-mesh-to-micron
+     /200-mesh-to-micron
+     /50-mesh-to-micron
+     /325-mesh-to-micron
+     /sitemap.xml
+     /robots.txt
+
+2. 每个 HTML 页面检查：
+   - HTTP status 是否为 200；
+   - 页面是否包含 canonical；
+   - canonical 是否不包含 localhost；
+   - 页面是否包含 hreflang；
+   - 页面是否包含 x-default；
+   - 页面是否包含 JSON-LD script；
+   - 页面 title 是否存在；
+   - meta description 是否存在。
+
+3. sitemap.xml 检查：
+   - status 200；
+   - 是否包含 /mesh-to-micron；
+   - 是否包含 /sieve-standards；
+   - 是否包含 /hi-in/mesh-to-micron。
+
+4. robots.txt 检查：
+   - status 200；
+   - 是否包含 Sitemap；
+   - 不允许禁止 Googlebot 抓取整站。
+
+5. package.json 增加命令：
+   "seo:check": "node scripts/seo-check.mjs"
+
+6. 输出格式：
+   - 成功输出 ✅；
+   - 警告输出 ⚠️；
+   - 错误输出 ❌；
+   - 如果有严重错误，process.exit(1)。
+
+7. 不要引入额外依赖。
+8. 修改完成后运行：
+   npm run lint
+   npm run build
+
+完成后输出：
+- 新增文件
+- package.json 修改项
+- 使用方法
+- lint/build 结果</code></pre>
+    </section>
+
+    <section class="card">
+      <h2>04. Cursor Prompt：Phase 2 hi-IN 核心页本地化</h2>
+      <div class="note warn">
+        hi-IN 是当前多语言优先级最高的版本。不要纯机器翻译，要保留英文技术术语，用印地语解释含义和使用方法。
+      </div>
+      <pre><code>开始 P2 hi-IN 核心页本地化。
+
+项目背景：
+meshtomicron.org 是一个 Mesh to Micron 多语言在线工具站。当前 messages/hi-in.json 与 en.json 同步为英文占位，需要优先本地化印度版本。
+
+翻译策略：
+1. 保留英文技术术语，不要强行翻译：
+   - Mesh
+   - Micron
+   - Mesh to Micron
+   - Micron to Mesh
+   - Converter
+   - Conversion Chart
+   - Sieve
+   - Sieve Opening
+   - Particle Size
+   - ASTM E11
+   - ISO 565
+   - ISO 3310-1
+   - CSV
+   - PDF
+
+2. 使用“英文术语 + 印地语解释”的方式：
+   示例：
+   Mesh to Micron Converter
+   Mesh को Micron में बदलने वाला आसान ऑनलाइन टूल
+
+3. 优先翻译范围：
+   - navigation
+   - footer
+   - homepage
+   - /mesh-to-micron
+   - /micron-to-mesh
+   - /mesh-to-micron-chart
+   - /mesh-size-to-micron
+   - /sieve-standards
+   - FAQ
+   - buttons
+   - form labels
+   - table labels
+   - metadata title / description
+
+4. 不要修改：
+   - en.json
+   - route slug
+   - next-intl 配置
+   - data/mesh-sieve-data.ts
+   - lib/convert.ts
+
+5. 注意事项：
+   - 印地语文案要自然，不要过度书面化；
+   - 工具按钮可以保持简洁；
+   - 技术标准名称保持英文；
+   - FAQ 要和页面可见内容一致；
+   - 不要翻译 URL。
+
+6. 修改完成后运行：
+   npm run lint
+   npm run build
+
+完成后输出：
+- 修改了 messages/hi-in.json 的哪些模块
+- 哪些技术词保留英文
+- lint/build 结果</code></pre>
+    </section>
+
+    <section class="card">
+      <h2>05. Cursor Prompt：Phase 3 第二批长尾页面扩展</h2>
+      <p>该任务建议在英文页面上线并提交 GSC 后执行。不要一次性生成几百个页面。</p>
+      <pre><code>继续扩展 meshtomicron.org 的第二批程序化长尾页面。
+
+目标：
+在现有 19 个 *-mesh-to-micron 页面基础上，扩展到约 40–60 个高质量长尾页面。
+
+新增 mesh to micron slug：
+/10-mesh-to-micron
+/12-mesh-to-micron
+/14-mesh-to-micron
+/16-mesh-to-micron
+/18-mesh-to-micron
+/20-mesh-to-micron
+/25-mesh-to-micron
+/30-mesh-to-micron
+/35-mesh-to-micron
+/45-mesh-to-micron
+/70-mesh-to-micron
+/90-mesh-to-micron
+/120-mesh-to-micron
+/140-mesh-to-micron
+/170-mesh-to-micron
+/230-mesh-to-micron
+/270-mesh-to-micron
+/300-mesh-to-micron
+/400-mesh-to-micron
+/500-mesh-to-micron
+/600-mesh-to-micron
+/800-mesh-to-micron
+/1000-mesh-to-micron
+
+可选新增 mesh to mm 变体：
+/mesh-to-mm
+/100-mesh-to-mm
+/200-mesh-to-mm
+/325-mesh-to-mm
+/400-mesh-to-mm
+
+要求：
+1. 所有新增页面必须基于 data/mesh-sieve-data.ts 和 lib/convert.ts，不要硬编码重复数据。
+2. 每个页面必须包含：
+   - direct answer
+   - result table
+   - nearby mesh comparison
+   - explanation of approximate sieve opening
+   - internal links
+   - FAQ
+   - FAQ JSON-LD
+   - Breadcrumb JSON-LD
+3. 不允许生成薄内容页面。
+4. metadata title / description 要动态生成。
+5. sitemap 必须自动包含新增页面。
+6. 首页 Popular 区块暂时不需要放入所有新增页面，只保留高搜索量 8 个。
+7. 如果 data/mesh-sieve-data.ts 缺少对应 mesh 值：
+   - 优先使用现有数据；
+   - 对没有标准数据的值不要强行生成精确页面；
+   - 必须提示 approximate / nearest mesh。
+8. 修改完成后运行：
+   npm run lint
+   npm run build
+
+完成后输出：
+- 新增 slug 数量
+- 数据中可精确匹配的 mesh 数量
+- 使用 nearest match 的页面数量
+- sitemap 更新结果
+- lint/build 结果</code></pre>
+    </section>
+
+    <section class="card">
+      <h2>06. Cursor Prompt：Phase 4 生成 PNG / PDF / Printable Chart</h2>
+      <p>这个任务用于抢 <code>mesh to micron chart</code>、<code>mesh to micron chart pdf</code>、Image Pack、printable table 等需求。</p>
+      <pre><code>为 meshtomicron.org 增加可下载的 PNG / PDF / Printable Mesh to Micron Chart。
+
+目标：
+在现有 CSV 下载基础上，增加 PNG 图片版、PDF 版、打印友好版 chart。
+
+请完成以下任务：
+
+1. 新增静态资源：
+   public/downloads/mesh-to-micron-conversion-chart.png
+   public/downloads/mesh-to-micron-conversion-chart.pdf
+
+2. 如果项目中没有生成 PDF/PNG 的依赖，不要引入复杂依赖。
+   可优先创建：
+   - 一个 print-friendly HTML 页面；
+   - 一个说明性下载入口；
+   - 如果无法自动生成 PDF/PNG，请创建后续人工生成文件的占位说明和路径。
+
+3. 新增页面或路由：
+   /printable-mesh-to-micron-chart
+
+页面要求：
+- 使用简洁白底表格；
+- 适合浏览器打印；
+- 包含 mesh、micron、mm、inch；
+- 包含标准说明和 approximate disclaimer；
+- 不要复杂交互；
+- 支持移动端和打印样式；
+- 增加 no heavy JS 的轻量实现。
+
+4. 修改 /mesh-to-micron-chart 页面：
+   - 增加 Download CSV；
+   - 增加 Download PDF；
+   - 增加 View Printable Chart；
+   - 增加 Image Chart 区块；
+   - 增加图片 alt：
+     Mesh to micron conversion chart showing common sieve mesh sizes, micron openings, millimeters, and inches
+
+5. SEO：
+   - /printable-mesh-to-micron-chart 增加 generateMetadata；
+   - 加入 sitemap；
+   - 增加 Breadcrumb JSON-LD；
+   - 与 /mesh-to-micron-chart 互相内链；
+   - canonical 使用正式 URL。
+
+6. 多语言：
+   - 先保证英文；
+   - messages/en.json 增加对应文案；
+   - 其他语言 JSON 保持 key 同步，可先英文占位。
+
+7. 修改完成后运行：
+   npm run lint
+   npm run build
+
+完成后输出：
+- 新增资源和页面
+- 下载链接路径
+- 打印页面 URL
+- lint/build 结果</code></pre>
+    </section>
+
+    <section class="card">
+      <h2>07. Cursor Prompt：Phase 5 Particle Size 工具矩阵规划与第一批页面</h2>
+      <p>这个阶段用于把 meshtomicron.org 从单一换算器升级为 particle size reference 工具平台。</p>
+      <pre><code>开始规划并实现 meshtomicron.org 的 Particle Size 工具矩阵第一批页面。
+
+目标：
+在不破坏现有 mesh to micron 核心工具的前提下，新增一组基础单位换算和 reference 页面。
+
+第一批新增页面：
+/particle-size-converter
+/micron-to-mm
+/mm-to-micron
+/micron-to-inch
+/inch-to-micron
+/sieve-size-chart
+/astm-sieve-size-chart
+/iso-sieve-size-chart
+/tyler-mesh-size-chart
+
+实现要求：
+1. 先建立可复用的单位换算工具函数：
+   - micron ↔ mm
+   - micron ↔ inch
+   - mm ↔ inch
+2. 新增简单组件：
+   - UnitConverter
+   - UnitConversionTable
+   - ReferencePageLayout
+3. 页面内容要求：
+   - 首屏直接说明工具用途；
+   - 提供换算器或 reference table；
+   - 提供应用说明；
+   - 提供 FAQ；
+   - 提供 Breadcrumb JSON-LD；
+   - metadata 动态或静态完善；
+   - 内链到 /mesh-to-micron、/micron-to-mesh、/sieve-standards。
+4. 不要一次做复杂数据库。
+5. 不要引入大型依赖。
+6. 所有页面必须加入 sitemap。
+7. messages/en.json 增加文案 key；其他语言 JSON 同步 key，可英文占位。
+8. 修改完成后运行：
+   npm run lint
+   npm run build
+
+完成后输出：
+- 新增页面
+- 新增组件
+- 新增工具函数
+- SEO 内链变化
+- lint/build 结果</code></pre>
+    </section>
+
+    <section class="card">
+      <h2>08. 第二批长尾页面清单</h2>
+      <table>
+        <thead>
+          <tr>
+            <th>URL</th>
+            <th>优先级</th>
+            <th>说明</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td><code>/20-mesh-to-micron</code></td><td class="priority p1">P1</td><td>常见基础长尾。</td></tr>
+          <tr><td><code>/30-mesh-to-micron</code></td><td class="priority p1">P1</td><td>常见基础长尾。</td></tr>
+          <tr><td><code>/120-mesh-to-micron</code></td><td class="priority p1">P1</td><td>与 100/150 mesh 形成相邻对比。</td></tr>
+          <tr><td><code>/140-mesh-to-micron</code></td><td class="priority p1">P1</td><td>补充中间值。</td></tr>
+          <tr><td><code>/300-mesh-to-micron</code></td><td class="priority p1">P1</td><td>接近高搜索 325 mesh。</td></tr>
+          <tr><td><code>/400-mesh-to-micron</code></td><td class="priority p1">P1</td><td>细粉筛分常见。</td></tr>
+          <tr><td><code>/500-mesh-to-micron</code></td><td class="priority p2">P2</td><td>超细粉需求，强调近似值。</td></tr>
+          <tr><td><code>/600-mesh-to-micron</code></td><td class="priority p2">P2</td><td>超细粉需求，强调标准差异。</td></tr>
+          <tr><td><code>/800-mesh-to-micron</code></td><td class="priority p2">P2</td><td>超细粉长尾。</td></tr>
+          <tr><td><code>/1000-mesh-to-micron</code></td><td class="priority p2">P2</td><td>需强免责声明，避免过度承诺。</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section class="card">
+      <h2>09. 上线后人工操作清单</h2>
+      <div class="grid">
+        <div>
+          <h3>Vercel</h3>
+          <ul class="checklist">
+            <li>设置 <code>NEXT_PUBLIC_SITE_URL=https://meshtomicron.org</code>。</li>
+            <li>绑定 <code>meshtomicron.org</code>。</li>
+            <li>绑定 <code>www.meshtomicron.org</code>。</li>
+            <li>统一 www 与非 www，建议 www 301 到非 www。</li>
+            <li>重新部署 Production。</li>
+          </ul>
+        </div>
+        <div>
+          <h3>Google Search Console</h3>
+          <ul class="checklist">
+            <li>添加 Domain Property：<code>meshtomicron.org</code>。</li>
+            <li>提交 <code>https://meshtomicron.org/sitemap.xml</code>。</li>
+            <li>手动请求收录首页。</li>
+            <li>手动请求收录 5 个核心页面。</li>
+            <li>手动请求收录 4 个高搜索长尾页。</li>
+          </ul>
+        </div>
+      </div>
+
+      <h3>第一批请求收录 URL</h3>
+      <pre><code>https://meshtomicron.org/
+https://meshtomicron.org/mesh-to-micron
+https://meshtomicron.org/micron-to-mesh
+https://meshtomicron.org/mesh-to-micron-chart
+https://meshtomicron.org/mesh-size-to-micron
+https://meshtomicron.org/sieve-standards
+https://meshtomicron.org/100-mesh-to-micron
+https://meshtomicron.org/200-mesh-to-micron
+https://meshtomicron.org/50-mesh-to-micron
+https://meshtomicron.org/325-mesh-to-micron</code></pre>
+    </section>
+
+    <section class="card">
+      <h2>10. 每次 Cursor 完成后的汇报模板</h2>
+      <pre><code>本轮已完成 meshtomicron.org 下一阶段任务。
+
+1. 执行阶段
+- Phase X：任务名称
+
+2. 修改文件
+- xxx
+- xxx
+
+3. 新增文件
+- xxx
+- xxx
+
+4. SEO 改进
+- xxx
+- xxx
+
+5. 多语言改进
+- xxx
+- xxx
+
+6. 验证结果
+- npm run lint: passed / failed
+- npm run build: passed / failed
+- npm run seo:check: passed / failed
+
+7. 需要人工确认
+- Vercel 环境变量
+- 正式域名 canonical
+- GSC sitemap 提交
+- Rich Results Test 抽查</code></pre>
+    </section>
+
+    <section class="card">
+      <h2>11. 当前最推荐立刻执行的 Cursor 指令</h2>
+      <div class="note success">
+        <strong>建议下一条给 Cursor 的指令：</strong>
+        先做 Phase 2 hi-IN 核心页本地化。原因是印度搜索量最高，而当前 hi-IN 仍是英文占位；如果现在直接开放多语言收录，容易被 Google 判断为重复页面或低质量本地化。
+      </div>
+      <pre><code>开始 P2 hi-IN 核心页本地化，保持现有 key、路由和技术架构不变。采用“英文技术术语 + 印地语解释”的方式，优先覆盖首页、/mesh-to-micron、/micron-to-mesh、/mesh-to-micron-chart、/mesh-size-to-micron、/sieve-standards、导航、按钮、FAQ 和 metadata。修改完成后运行 npm run lint 和 npm run build，并汇报修改文件与验证结果。</code></pre>
+    </section>
+
+    <p class="small">Generated for meshtomicron.org · Cursor next-stage task checklist · HTML version</p>
+  </main>
+</body>
+</html>

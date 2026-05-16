@@ -1,0 +1,665 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MeshToMicron.org Cursor 下一步任务清单</title>
+  <style>
+    :root {
+      --bg: #f6f8fb;
+      --card: #ffffff;
+      --text: #1f2937;
+      --muted: #6b7280;
+      --border: #e5e7eb;
+      --primary: #2563eb;
+      --primary-soft: #dbeafe;
+      --success: #16a34a;
+      --warning: #d97706;
+      --danger: #dc2626;
+      --code-bg: #0f172a;
+      --code-text: #e5e7eb;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans SC", "Microsoft YaHei", Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+    }
+    .container {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 40px 20px 80px;
+    }
+    .hero {
+      background: linear-gradient(135deg, #0f172a, #1d4ed8);
+      color: #fff;
+      border-radius: 24px;
+      padding: 40px;
+      box-shadow: 0 18px 50px rgba(15, 23, 42, 0.22);
+      margin-bottom: 28px;
+    }
+    .hero h1 {
+      margin: 0 0 14px;
+      font-size: 34px;
+      line-height: 1.2;
+      letter-spacing: -0.03em;
+    }
+    .hero p {
+      margin: 0;
+      max-width: 820px;
+      color: #dbeafe;
+      font-size: 17px;
+    }
+    .meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 22px;
+    }
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      background: rgba(255,255,255,0.14);
+      color: #fff;
+      font-size: 13px;
+    }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 26px;
+      margin: 18px 0;
+      box-shadow: 0 10px 30px rgba(15, 23, 42, 0.05);
+    }
+    h2 {
+      margin: 0 0 14px;
+      font-size: 24px;
+      letter-spacing: -0.02em;
+    }
+    h3 {
+      margin: 22px 0 10px;
+      font-size: 18px;
+    }
+    p { margin: 10px 0; }
+    .muted { color: var(--muted); }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 16px 0 4px;
+      background: #fff;
+      border-radius: 14px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+    }
+    th, td {
+      padding: 13px 14px;
+      text-align: left;
+      border-bottom: 1px solid var(--border);
+      vertical-align: top;
+    }
+    th {
+      background: #f9fafb;
+      font-weight: 700;
+      color: #111827;
+    }
+    tr:last-child td { border-bottom: none; }
+    .priority {
+      font-weight: 700;
+      white-space: nowrap;
+    }
+    .p0 { color: var(--danger); }
+    .p1 { color: var(--warning); }
+    .p2 { color: var(--primary); }
+    .p3 { color: var(--success); }
+    code {
+      background: #eef2ff;
+      color: #3730a3;
+      padding: 2px 6px;
+      border-radius: 6px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace;
+      font-size: 0.92em;
+    }
+    pre {
+      background: var(--code-bg);
+      color: var(--code-text);
+      padding: 18px;
+      border-radius: 14px;
+      overflow-x: auto;
+      line-height: 1.55;
+      font-size: 14px;
+      margin: 14px 0;
+    }
+    pre code {
+      background: transparent;
+      color: inherit;
+      padding: 0;
+      border-radius: 0;
+    }
+    .checklist {
+      list-style: none;
+      padding-left: 0;
+      margin: 14px 0;
+    }
+    .checklist li {
+      position: relative;
+      padding-left: 30px;
+      margin: 10px 0;
+    }
+    .checklist li::before {
+      content: "□";
+      position: absolute;
+      left: 0;
+      top: 0;
+      color: var(--primary);
+      font-weight: 800;
+    }
+    .split {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 18px;
+    }
+    .note {
+      border-left: 4px solid var(--primary);
+      background: var(--primary-soft);
+      padding: 14px 16px;
+      border-radius: 12px;
+      margin: 14px 0;
+    }
+    .warn {
+      border-left-color: var(--warning);
+      background: #fff7ed;
+    }
+    .success {
+      border-left-color: var(--success);
+      background: #f0fdf4;
+    }
+    .small { font-size: 13px; color: var(--muted); }
+    @media (max-width: 760px) {
+      .hero { padding: 28px 22px; }
+      .hero h1 { font-size: 27px; }
+      .split { grid-template-columns: 1fr; }
+      th, td { font-size: 14px; padding: 11px; }
+    }
+  </style>
+</head>
+<body>
+  <main class="container">
+    <section class="hero">
+      <h1>MeshToMicron.org Cursor 下一步任务清单</h1>
+      <p>
+        本文件用于指导 Cursor 在现有 Next.js 16 + next-intl + TypeScript + Tailwind CSS 项目基础上继续开发。
+        当前目标不是增加复杂功能，而是把已完成的 MVP 升级为可上线、可信、可收录、可排名的多语言工业工具站。
+      </p>
+      <div class="meta">
+        <span class="badge">项目：meshtomicron.org</span>
+        <span class="badge">技术栈：Next.js 16 / TypeScript / Tailwind CSS / next-intl</span>
+        <span class="badge">阶段：上线前 SEO 与质量增强</span>
+        <span class="badge">输出给：Cursor Agent</span>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>01. 当前项目状态</h2>
+      <table>
+        <thead>
+          <tr>
+            <th>模块</th>
+            <th>当前状态</th>
+            <th>下一步判断</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>国际化路由</td>
+            <td>已使用 next-intl，en 根路径无前缀，hi-in / id-id / de-de / it-it 使用前缀。</td>
+            <td>保留现有结构，重点检查 hreflang、canonical、sitemap。</td>
+          </tr>
+          <tr>
+            <td>工具功能</td>
+            <td>MeshConverter 已支持双 Tab、快捷按钮、复制、mesh ↔ micron 换算。</td>
+            <td>补强结果说明、误差说明、标准依据说明。</td>
+          </tr>
+          <tr>
+            <td>数据</td>
+            <td>data/mesh-sieve-data.ts 与 lib/convert.ts 已存在。</td>
+            <td>补充数据源注释、单位说明、近似值免责声明。</td>
+          </tr>
+          <tr>
+            <td>核心页面</td>
+            <td>首页、/mesh-to-micron、/micron-to-mesh、/mesh-to-micron-chart、/mesh-size-to-micron 已完成。</td>
+            <td>增加 ASTM / ISO / sieve standards 内容模块。</td>
+          </tr>
+          <tr>
+            <td>程序化长尾页</td>
+            <td>已实现 19 个 *-mesh-to-micron 页面。</td>
+            <td>检查薄内容风险，增加相邻 mesh 对比、FAQ、标准说明。</td>
+          </tr>
+          <tr>
+            <td>多语言内容</td>
+            <td>JSON 文件存在，但 hi-in / id-id / de-de / it-it 正文仍以英文为主。</td>
+            <td>优先翻译核心页面，不急着翻译全部长尾。</td>
+          </tr>
+          <tr>
+            <td>SEO 基础</td>
+            <td>generateMetadata、alternates、sitemap、robots、301 redirect 已完成。</td>
+            <td>做上线前全站 SEO 验收。</td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section class="card">
+      <h2>02. Cursor 总任务目标</h2>
+      <div class="note">
+        <strong>本轮 Cursor 任务目标：</strong>
+        在不破坏现有架构、不重构核心路由、不引入复杂依赖的前提下，补强英文版上线质量、多语言 SEO 基础、标准数据可信度、程序化页面内容质量，并确保 build / lint 全部通过。
+      </div>
+      <ul class="checklist">
+        <li>保留现有 next-intl 路由方案：<code>localePrefix: as-needed</code>。</li>
+        <li>保留 en 根路径无前缀的策略。</li>
+        <li>继续使用系统字体栈，不引入 Google Fonts。</li>
+        <li>不要删除现有 19 个程序化长尾页面。</li>
+        <li>不要把 mesh 与 micron 写成严格数学公式换算，必须说明这是基于标准筛孔表的近似值。</li>
+        <li>所有新增页面和模块都要兼容多语言消息结构。</li>
+        <li>所有修改后必须通过 <code>npm run build</code> 和 <code>npm run lint</code>。</li>
+      </ul>
+    </section>
+
+    <section class="card">
+      <h2>03. 优先级任务总表</h2>
+      <table>
+        <thead>
+          <tr>
+            <th>优先级</th>
+            <th>任务</th>
+            <th>目标</th>
+            <th>建议文件/目录</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="priority p0">P0</td>
+            <td>补强 ASTM / ISO / sieve standards 数据说明</td>
+            <td>提升可信度，避免用户误解为严格公式。</td>
+            <td><code>data/</code>、<code>messages/</code>、核心页面组件</td>
+          </tr>
+          <tr>
+            <td class="priority p0">P0</td>
+            <td>新增 /sieve-standards 页面</td>
+            <td>建立标准依据页面，用于全站内链和 E-E-A-T。</td>
+            <td><code>app/[locale]/sieve-standards/page.tsx</code></td>
+          </tr>
+          <tr>
+            <td class="priority p0">P0</td>
+            <td>检查 canonical / hreflang / sitemap</td>
+            <td>确保多语言 SEO 不出错。</td>
+            <td><code>lib/seo.ts</code>、<code>app/sitemap.ts</code>、各页面 metadata</td>
+          </tr>
+          <tr>
+            <td class="priority p0">P0</td>
+            <td>增强程序化长尾页内容</td>
+            <td>降低薄内容风险，提高长尾排名能力。</td>
+            <td><code>app/[locale]/[slug]/page.tsx</code></td>
+          </tr>
+          <tr>
+            <td class="priority p1">P1</td>
+            <td>补充核心页面 FAQ</td>
+            <td>覆盖 PAA 和 FAQ 搜索需求。</td>
+            <td><code>messages/en.json</code>、FAQ 组件</td>
+          </tr>
+          <tr>
+            <td class="priority p1">P1</td>
+            <td>优化首页内部链接结构</td>
+            <td>让 Google 更容易发现核心工具页和长尾页。</td>
+            <td>首页 page、导航组件、footer</td>
+          </tr>
+          <tr>
+            <td class="priority p1">P1</td>
+            <td>完善 CSV / chart 下载说明</td>
+            <td>强化 chart、table、PDF/CSV 下载意图。</td>
+            <td><code>/mesh-to-micron-chart</code> 页面</td>
+          </tr>
+          <tr>
+            <td class="priority p2">P2</td>
+            <td>优先翻译 hi-IN 核心页面</td>
+            <td>印度搜索量最高，优先本地化。</td>
+            <td><code>messages/hi-in.json</code></td>
+          </tr>
+          <tr>
+            <td class="priority p2">P2</td>
+            <td>增加 20 个第二批长尾页面</td>
+            <td>扩大英文长尾覆盖，但必须保证内容质量。</td>
+            <td>slug 数据配置、sitemap</td>
+          </tr>
+          <tr>
+            <td class="priority p3">P3</td>
+            <td>多语言全文逐步翻译</td>
+            <td>正式做多语言 SEO。</td>
+            <td><code>messages/id-id.json</code>、<code>messages/de-de.json</code>、<code>messages/it-it.json</code></td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section class="card">
+      <h2>04. Cursor 可直接执行 Prompt：P0 上线质量增强</h2>
+      <p>复制下面整段给 Cursor 执行。</p>
+      <pre><code>你现在接手 meshtomicron.org 项目。项目已经使用 Next.js 16、TypeScript、Tailwind CSS、next-intl 实现了多语言在线工具站。
+
+请在不重构现有架构的前提下，完成上线前 P0 质量增强任务：
+
+1. 保留当前国际化方案：
+   - en 使用根路径，无语言前缀；
+   - hi-in、id-id、de-de、it-it 使用语言前缀；
+   - next-intl 的 localePrefix 继续使用 as-needed；
+   - Next.js 16 继续使用根目录 proxy.ts 挂载中间件逻辑。
+
+2. 增加 ASTM / ISO / sieve standards 数据说明：
+   - 在核心页面 /mesh-to-micron、/micron-to-mesh、/mesh-to-micron-chart、/mesh-size-to-micron 增加标准说明模块；
+   - 明确说明 mesh-to-micron 不是严格数学公式，而是基于常用筛网 opening size reference table 的近似换算；
+   - 说明实际值会受 sieve standard、wire diameter、manufacturing tolerance 影响；
+   - 文案先以英文为主，同时把字段放入 messages/en.json，给其他语言文件保留对应 key。
+
+3. 新增 /sieve-standards 页面：
+   - 页面标题：Mesh, Micron, and Sieve Standards
+   - URL：/sieve-standards
+   - 多语言 URL 自动支持 /hi-in/sieve-standards 等；
+   - 页面内容包括：
+     a. What is mesh size?
+     b. What is micron opening size?
+     c. Why mesh to micron is approximate
+     d. ASTM E11, ISO 565, ISO 3310-1 notes
+     e. How to use the conversion table in industrial work
+     f. Disclaimer for purchasing, lab testing, and quality control
+   - 增加 generateMetadata；
+   - 增加 Breadcrumb JSON-LD；
+   - 加入 sitemap。
+
+4. 检查 canonical / hreflang：
+   - 所有页面 canonical 必须使用 NEXT_PUBLIC_SITE_URL；
+   - 本地未配置时 fallback 到 https://meshtomicron.org；
+   - hreflang value 建议使用 en、hi-IN、id-ID、de-DE、it-IT、x-default；
+   - x-default 指向英文根路径版本；
+   - 不允许出现 localhost、vercel preview domain、重复斜杠。
+
+5. 增强程序化长尾页：
+   - 每个 *-mesh-to-micron 页面必须包含：
+     a. direct answer
+     b. result table
+     c. nearby mesh comparison
+     d. explanation of approximate sieve opening
+     e. FAQ
+     f. internal links to /mesh-to-micron、/micron-to-mesh、/mesh-to-micron-chart、/sieve-standards
+   - 避免每页只有一两句话造成 thin content。
+   - 所有内容基于 data/mesh-sieve-data.ts 和 lib/convert.ts 生成，不要硬编码重复数据。
+
+6. 更新首页内部链接：
+   - 首页增加 Popular Mesh Conversions 区块；
+   - 链接到 100、200、50、325、40、60、80、150 mesh to micron；
+   - 首页增加 Tools 区块，链接到 /mesh-to-micron、/micron-to-mesh、/mesh-to-micron-chart、/mesh-size-to-micron、/sieve-standards。
+
+7. 保持代码质量：
+   - 不引入 Google Fonts；
+   - 不引入大型 UI 框架；
+   - 保持 Tailwind CSS；
+   - 保持 TypeScript 类型安全；
+   - 修改完成后运行 npm run lint 和 npm run build；
+   - 如果有错误，逐项修复直到全部通过。
+
+请完成修改后，输出：
+1. 修改了哪些文件；
+2. 新增了哪些文件；
+3. 核心 SEO 改进点；
+4. npm run lint 和 npm run build 的结果。</code></pre>
+    </section>
+
+    <section class="card">
+      <h2>05. Cursor 可直接执行 Prompt：P1 FAQ 与内容增强</h2>
+      <pre><code>继续优化 meshtomicron.org 的英文版 SEO 内容。
+
+任务目标：
+增强核心页面 FAQ、工具说明、chart 下载说明，提高页面可读性、可信度和长尾覆盖。
+
+请完成以下任务：
+
+1. /mesh-to-micron 页面增加 FAQ：
+   - How many microns is 100 mesh?
+   - How many microns is 200 mesh?
+   - Is mesh to micron conversion exact?
+   - Why do different mesh charts show different micron values?
+   - What is the difference between mesh size and particle size?
+   - Which mesh sizes are commonly used for powders and sieving?
+
+2. /micron-to-mesh 页面增加 FAQ：
+   - How do I convert microns to mesh?
+   - What mesh is 100 microns?
+   - What mesh is 200 microns?
+   - Why is micron to mesh only an approximate match?
+   - What should I use for lab or QC work?
+
+3. /mesh-to-micron-chart 页面增强：
+   - 在表格上方增加简短说明；
+   - 在 CSV 下载按钮附近增加说明：Download the mesh to micron chart as CSV for spreadsheet, lab notes, purchasing, or engineering reference.
+   - 增加 print-friendly 提示；
+   - 增加内部链接到 /sieve-standards。
+
+4. FAQ JSON-LD：
+   - 如当前已有 FAQ JSON-LD，请扩展；
+   - 如没有可复用组件，请建立简洁的 FAQ JSON-LD helper；
+   - 保证 FAQ 内容与页面可见内容一致。
+
+5. 所有文案先写入 messages/en.json，并给其他语言 JSON 保留相同 key，暂时可用英文占位。
+
+6. 修改完成后运行：
+   npm run lint
+   npm run build
+
+输出修改摘要和测试结果。</code></pre>
+    </section>
+
+    <section class="card">
+      <h2>06. Cursor 可直接执行 Prompt：P2 hi-IN 核心页面翻译</h2>
+      <div class="note warn">
+        印度搜索量最高，但技术词很多用户仍习惯英文。因此 hi-IN 不建议全部机械翻译，建议采用“英文术语 + 印地语解释”的方式。
+      </div>
+      <pre><code>请优先本地化 meshtomicron.org 的 hi-IN 版本核心页面文案。
+
+翻译策略：
+1. 保留核心技术词英文：
+   - Mesh
+   - Micron
+   - Mesh to Micron Converter
+   - Micron to Mesh
+   - Sieve
+   - ASTM
+   - ISO
+   - Particle Size
+2. 用印地语解释用途、说明、FAQ。
+3. 不要把技术词翻译得让印度工业用户难以识别。
+4. 保持语气简洁、可信、工具导向。
+
+优先翻译文件：
+- messages/hi-in.json
+
+优先翻译页面范围：
+1. 首页
+2. /mesh-to-micron
+3. /micron-to-mesh
+4. /mesh-to-micron-chart
+5. /mesh-size-to-micron
+6. /sieve-standards
+7. 导航、按钮、表格说明、FAQ、metadata title 和 description
+
+注意：
+- URL slug 不需要翻译，继续保持英文 slug；
+- 不要改动 en.json；
+- 不要改动路由结构；
+- 翻译完成后运行 npm run lint 和 npm run build。</code></pre>
+    </section>
+
+    <section class="card">
+      <h2>07. 第二批长尾页面建议</h2>
+      <p>在 P0 / P1 完成后，再考虑增加第二批长尾页面。不要一次生成几百个，先扩展到 40 个左右。</p>
+      <table>
+        <thead>
+          <tr>
+            <th>建议新增 slug</th>
+            <th>页面意图</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td><code>/10-mesh-to-micron</code></td><td>常见粗筛尺寸换算</td></tr>
+          <tr><td><code>/12-mesh-to-micron</code></td><td>粗颗粒筛分</td></tr>
+          <tr><td><code>/14-mesh-to-micron</code></td><td>筛网 opening size 查询</td></tr>
+          <tr><td><code>/16-mesh-to-micron</code></td><td>常见 sieve size 查询</td></tr>
+          <tr><td><code>/18-mesh-to-micron</code></td><td>mesh number 长尾</td></tr>
+          <tr><td><code>/20-mesh-to-micron</code></td><td>高优先级基础长尾</td></tr>
+          <tr><td><code>/25-mesh-to-micron</code></td><td>工业筛分长尾</td></tr>
+          <tr><td><code>/30-mesh-to-micron</code></td><td>常见 mesh 查询</td></tr>
+          <tr><td><code>/35-mesh-to-micron</code></td><td>补充长尾</td></tr>
+          <tr><td><code>/45-mesh-to-micron</code></td><td>相邻 mesh 查询</td></tr>
+          <tr><td><code>/70-mesh-to-micron</code></td><td>中间值查询</td></tr>
+          <tr><td><code>/100-mesh-to-mm</code></td><td>mesh to mm 变体</td></tr>
+          <tr><td><code>/200-mesh-to-mm</code></td><td>mesh to mm 变体</td></tr>
+          <tr><td><code>/325-mesh-to-mm</code></td><td>高搜索 mesh 的 mm 变体</td></tr>
+          <tr><td><code>/400-mesh-to-micron</code></td><td>细粉筛分长尾</td></tr>
+          <tr><td><code>/500-mesh-to-micron</code></td><td>超细粉长尾</td></tr>
+          <tr><td><code>/600-mesh-to-micron</code></td><td>超细粉长尾</td></tr>
+          <tr><td><code>/800-mesh-to-micron</code></td><td>超细粉长尾</td></tr>
+          <tr><td><code>/1000-mesh-to-micron</code></td><td>超细粉长尾，需要强调近似与标准差异</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section class="card">
+      <h2>08. 页面内容模块标准</h2>
+      <p>Cursor 后续生成任何 mesh 长尾页时，必须遵守这个模块结构。</p>
+      <table>
+        <thead>
+          <tr>
+            <th>模块</th>
+            <th>要求</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Hero Direct Answer</td>
+            <td>首屏直接回答：例如 <code>100 mesh is approximately 149 microns.</code></td>
+          </tr>
+          <tr>
+            <td>Conversion Result</td>
+            <td>显示 mesh、micron、mm、inch、standard sieve opening。</td>
+          </tr>
+          <tr>
+            <td>Nearby Mesh Comparison</td>
+            <td>显示前后相邻 mesh，例如 80 / 100 / 120。</td>
+          </tr>
+          <tr>
+            <td>Converter CTA</td>
+            <td>引导用户使用主工具：<code>/mesh-to-micron</code>。</td>
+          </tr>
+          <tr>
+            <td>Standard Note</td>
+            <td>说明这是 approximate sieve opening，不是严格公式。</td>
+          </tr>
+          <tr>
+            <td>Applications</td>
+            <td>简述 powder、sieving、filtration、abrasive media 等应用。</td>
+          </tr>
+          <tr>
+            <td>FAQ</td>
+            <td>至少 3 个 FAQ，并输出 FAQ JSON-LD。</td>
+          </tr>
+          <tr>
+            <td>Internal Links</td>
+            <td>链接到 chart、micron-to-mesh、sieve-standards 和相关 mesh 页面。</td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section class="card">
+      <h2>09. 上线前验收清单</h2>
+      <div class="split">
+        <div>
+          <h3>技术验收</h3>
+          <ul class="checklist">
+            <li><code>npm run lint</code> 通过。</li>
+            <li><code>npm run build</code> 通过。</li>
+            <li>无 TypeScript 类型错误。</li>
+            <li>无 hydration error。</li>
+            <li>无 Google Fonts 外部加载失败。</li>
+            <li>CSV 下载路径可访问。</li>
+            <li><code>/mesh-to-micron-table</code> 正确 301 到 <code>/mesh-to-micron-chart</code>。</li>
+          </ul>
+        </div>
+        <div>
+          <h3>SEO 验收</h3>
+          <ul class="checklist">
+            <li>所有 canonical 使用 <code>https://meshtomicron.org</code>。</li>
+            <li>所有 hreflang 包含 en、hi-IN、id-ID、de-DE、it-IT、x-default。</li>
+            <li>sitemap 包含核心页面、长尾页面、多语言页面。</li>
+            <li>robots 不阻止 Googlebot。</li>
+            <li>FAQ JSON-LD 与页面可见内容一致。</li>
+            <li>Breadcrumb JSON-LD 路径正确。</li>
+            <li>程序化页面没有明显薄内容。</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>10. Vercel / GSC 上线配置</h2>
+      <p>部署前建议在 Vercel 设置环境变量：</p>
+      <pre><code>NEXT_PUBLIC_SITE_URL=https://meshtomicron.org</code></pre>
+      <p>部署后建议检查：</p>
+      <ul class="checklist">
+        <li><code>https://meshtomicron.org/sitemap.xml</code> 可访问。</li>
+        <li><code>https://meshtomicron.org/robots.txt</code> 可访问。</li>
+        <li><code>https://meshtomicron.org/mesh-to-micron</code> canonical 正确。</li>
+        <li><code>https://meshtomicron.org/hi-in/mesh-to-micron</code> hreflang 正确。</li>
+        <li>www 域名统一 301 到非 www，或反过来保持唯一主域。</li>
+      </ul>
+      <div class="note success">
+        推荐 GSC 使用 Domain Property 添加 <strong>meshtomicron.org</strong>，然后提交 <code>https://meshtomicron.org/sitemap.xml</code>。
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>11. Cursor 修改完成后的汇报模板</h2>
+      <pre><code>本轮已完成 meshtomicron.org 上线前增强。
+
+1. 修改文件
+- xxx
+- xxx
+
+2. 新增文件
+- xxx
+- xxx
+
+3. 核心改进
+- 增加 ASTM / ISO / sieve standards 说明
+- 新增 /sieve-standards 页面
+- 增强程序化长尾页内容
+- 检查 canonical / hreflang / sitemap
+- 增加首页内部链接
+
+4. 验证结果
+- npm run lint: passed
+- npm run build: passed
+
+5. 需要人工确认
+- NEXT_PUBLIC_SITE_URL 是否已在 Vercel 设置为 https://meshtomicron.org
+- GSC 是否已添加 Domain Property
+- sitemap 是否已提交</code></pre>
+    </section>
+
+    <p class="small">Generated for MeshToMicron.org · Cursor task checklist · HTML version</p>
+  </main>
+</body>
+</html>
